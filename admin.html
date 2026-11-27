@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Taller Demo (demostración)</title>
+  <!-- Que los buscadores no indexen la página de administración -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <div class="aviso-demo aviso-demo--admin" role="note">
+    <strong>Página de administración de demostración, sin seguridad.</strong>
+    No tiene usuario ni contraseña: cualquiera que abra esta dirección puede verla.
+    Además, solo muestra las reservas guardadas en <em>este</em> navegador.
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="index.html" class="logo">
+        <span class="logo__icono" aria-hidden="true">⚙</span>
+        Taller Demo · Admin
+      </a>
+      <nav aria-label="Navegación">
+        <ul class="menu">
+          <li><a href="index.html" class="boton boton--pequeno boton--secundario">Ver la web</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seccion seccion--clara">
+    <div class="contenedor">
+      <h1>Reservas</h1>
+
+      <div class="contadores" aria-live="polite">
+        <div class="contador"><strong id="total-pendientes">0</strong><span>Pendientes</span></div>
+        <div class="contador"><strong id="total-hechas">0</strong><span>Hechas</span></div>
+        <div class="contador"><strong id="total-canceladas">0</strong><span>Canceladas</span></div>
+      </div>
+
+      <div class="admin-barra">
+        <div class="admin-filtros">
+          <label><input type="checkbox" id="filtro-pasadas"> Mostrar días pasados</label>
+          <label><input type="checkbox" id="filtro-canceladas" checked> Mostrar canceladas</label>
+        </div>
+        <div class="admin-acciones">
+          <button type="button" class="boton boton--pequeno boton--secundario" id="cargar-ejemplo">Cargar reservas de ejemplo</button>
+          <button type="button" class="boton boton--pequeno boton--peligro" id="borrar-todo">Borrar todas</button>
+        </div>
+      </div>
+
+      <p class="mensaje-admin" id="mensaje-admin" role="alert"></p>
+
+      <div id="listado"></div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Taller Demo es un proyecto de portfolio. Negocio, datos y reservas ficticios.</p>
+    </div>
+  </footer>
+
+  <script src="js/datos-taller.js"></script>
+  <script src="js/almacen-reservas.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

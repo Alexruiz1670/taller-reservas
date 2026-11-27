@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller Demo · Reserva tu cita (web de demostración)</title>
+  <meta name="description" content="Demo de portfolio: web de reservas para un taller de bicicletas ficticio.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Aviso de demo: siempre visible arriba -->
+  <div class="aviso-demo" role="note">
+    <strong>Web de demostración.</strong> Taller Demo es un negocio ficticio: los datos, precios y la dirección son inventados y las reservas solo se guardan en tu navegador.
+  </div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#inicio" class="logo">
+        <span class="logo__icono" aria-hidden="true">⚙</span>
+        Taller Demo
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#horario">Horario</a></li>
+          <li><a href="#reservar" class="boton boton--pequeno">Reservar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- Presentación -->
+    <section class="portada">
+      <div class="contenedor portada__contenido">
+        <p class="etiqueta">Taller de bicicletas · Ficticio</p>
+        <h1>Tu bici, a punto y sin esperas</h1>
+        <p class="portada__texto">
+          En Taller Demo reparamos y mantenemos bicicletas de carretera, montaña y ciudad.
+          Elige el servicio, reserva tu franja y tráenos la bici a la hora acordada.
+        </p>
+        <div class="portada__acciones">
+          <a href="#reservar" class="boton">Reservar cita</a>
+          <a href="#servicios" class="boton boton--secundario">Ver servicios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios: se rellenan desde js/datos-taller.js -->
+    <section id="servicios" class="seccion">
+      <div class="contenedor">
+        <h2>Servicios y precios</h2>
+        <p class="seccion__intro">Precios orientativos de ejemplo, IVA incluido.</p>
+        <ul class="tarjetas" id="lista-servicios"></ul>
+      </div>
+    </section>
+
+    <!-- Formulario de reserva -->
+    <section id="reservar" class="seccion seccion--clara">
+      <div class="contenedor contenedor--estrecho">
+        <h2>Reserva tu cita</h2>
+        <p class="seccion__intro">Elige servicio, día y franja. Te esperamos con la bici al inicio de la franja.</p>
+
+        <form id="formulario-reserva" class="formulario" novalidate>
+
+          <div class="campo">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" name="servicio" aria-describedby="error-servicio">
+              <option value="">Elige un servicio…</option>
+            </select>
+            <p class="campo__error" id="error-servicio"></p>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Día</label>
+            <input type="date" id="fecha" name="fecha" aria-describedby="ayuda-fecha error-fecha">
+            <p class="campo__ayuda" id="ayuda-fecha">De lunes a sábado, excepto domingos y festivos.</p>
+            <p class="campo__error" id="error-fecha"></p>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Franja horaria</legend>
+            <div class="franjas" id="franjas" aria-describedby="error-franja">
+              <p class="franjas__vacio">Primero elige un día.</p>
+            </div>
+            <p class="campo__error" id="error-franja"></p>
+          </fieldset>
+
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="60" aria-describedby="error-nombre">
+              <p class="campo__error" id="error-nombre"></p>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="600 123 456" aria-describedby="error-telefono">
+              <p class="campo__error" id="error-telefono"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="comentario">Comentario <span class="opcional">(opcional)</span></label>
+            <textarea id="comentario" name="comentario" rows="3" maxlength="300" placeholder="Ej.: el freno trasero hace ruido" aria-describedby="contador-comentario"></textarea>
+            <p class="campo__ayuda" id="contador-comentario">0 / 300</p>
+          </div>
+
+          <p class="formulario__error-general" id="error-general" role="alert"></p>
+
+          <button type="submit" class="boton boton--ancho">Confirmar reserva</button>
+          <p class="campo__ayuda centrado">Es una demo: no envía datos a ningún sitio. No uses datos reales.</p>
+        </form>
+
+        <!-- Confirmación: oculta hasta que se reserva -->
+        <div id="confirmacion" class="confirmacion" hidden tabindex="-1">
+          <div class="confirmacion__icono" aria-hidden="true">✓</div>
+          <h3>¡Reserva confirmada!</h3>
+          <p>Este es el resumen de tu cita:</p>
+          <dl class="resumen" id="resumen"></dl>
+          <button type="button" class="boton boton--secundario" id="nueva-reserva">Hacer otra reserva</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horario y ubicación -->
+    <section id="horario" class="seccion">
+      <div class="contenedor dos-columnas">
+        <div>
+          <h2>Horario</h2>
+          <table class="tabla-horario">
+            <tbody>
+              <tr><th scope="row">Lunes a viernes</th><td>10:00 – 14:00 y 16:00 – 20:00</td></tr>
+              <tr><th scope="row">Sábado</th><td>10:00 – 14:00</td></tr>
+              <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Dónde estamos</h2>
+          <address class="direccion">
+            <strong>Taller Demo</strong><br>
+            <span id="direccion-taller"></span><br>
+            Tel.: <span id="telefono-taller"></span>
+          </address>
+          <div class="mapa-falso" role="img" aria-label="Mapa ilustrativo, no es una ubicación real">
+            <span>📍 Ubicación de ejemplo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Taller Demo es un proyecto de portfolio. Negocio, datos y dirección ficticios.</p>
+      <p><a href="admin.html">Zona de administración (demo)</a></p>
+    </div>
+  </footer>
+
+  <!-- El orden importa: primero los datos, luego el almacén, luego la lógica de la página -->
+  <script src="js/datos-taller.js"></script>
+  <script src="js/almacen-reservas.js"></script>
+  <script src="js/reserva.js"></script>
+</body>
+</html>
